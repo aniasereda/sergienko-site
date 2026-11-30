@@ -25,12 +25,15 @@ const tiles = await loadFeatured();
     </div>
   )}
 
+  <div class="container">
+    <p class="hero__dirs">{site.directions.join(' · ')}</p>
+  </div>
+
   <div class="container hero__bottom">
     <p class="hero__tag">{site.tagline.map((l) => <span>{l}</span>)}</p>
     <div class="hero__btns">
       <a class="btn" href="#price">{ui.cta.prices}</a>
       <a class="btn btn--ghost" href="#contact">{ui.cta.request}</a>
     </div>
-    <p class="hero__dirs">{site.directions.join(' · ')}</p>
   </div>
 </section>
