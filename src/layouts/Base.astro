@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { getData, paths } from '../i18n/utils';
+import CookieBanner from '../components/CookieBanner.astro';
 const { lang = 'en', noindex = false } = Astro.props;
 const { ui } = getData(lang);
 const ogImage = new URL('/og.jpg', Astro.site).href;
@@ -42,5 +43,6 @@ const url = (l: string) => new URL(twins[l as 'en' | 'uk'], Astro.site).href;
   <body>
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K76DGLW4" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <slot />
+    <CookieBanner lang={lang} />
   </body>
 </html>

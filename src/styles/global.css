@@ -208,6 +208,22 @@ html:has(dialog[open]) { overflow: hidden; }
 .footer { background: var(--charcoal); color: var(--ivory); border-top: 1px solid var(--hairline); font-size: 14px; }
 .footer__in { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding-top: 24px; padding-bottom: 24px; }
 .footer a { display: inline-flex; align-items: center; min-height: 44px; }
+.footer__links { display: flex; flex-wrap: wrap; gap: 4px 24px; }
+.linkbtn { display: inline-flex; align-items: center; min-height: 44px; padding: 0; background: none; border: 0; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+
+/* cookie banner */
+body { padding-bottom: var(--cookie-h, 0px); }
+.cookie { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--sand); color: var(--charcoal); padding-bottom: env(safe-area-inset-bottom, 0px); }
+.cookie[hidden] { display: none; }
+.cookie .cookie__in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; padding-bottom: 16px; }
+.cookie__text { margin: 0; font-size: 14px; line-height: 1.5; max-width: 760px; }
+.cookie__text a { text-decoration: underline; }
+.cookie__actions { display: flex; gap: 12px; flex-shrink: 0; }
+.cookie__actions .btn { min-width: 120px; }
+@media (max-width: 700px) {
+  .cookie .cookie__in { flex-direction: column; align-items: stretch; gap: 12px; }
+  .cookie__actions .btn { flex: 1; }
+}
 
 @media (max-width: 900px) {
   .price-card { grid-row: auto; display: block; }

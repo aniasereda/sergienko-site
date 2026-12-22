@@ -6,6 +6,9 @@ const { site, ui } = getData(lang);
 <footer class="footer">
   <div class="container footer__in">
     <span>{ui.footer.copyright}</span>
-    <a href={site.privacyUrl}>{ui.form.privacy}</a>
+    <span class="footer__links">
+      <a href={site.privacyUrl}>{ui.form.privacy}</a>
+      <button type="button" class="linkbtn" data-cookie-settings>{ui.cookie.settings}</button>
+    </span>
   </div>
 </footer>

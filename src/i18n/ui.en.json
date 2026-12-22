@@ -36,6 +36,7 @@
     "thanksTitle": "Thank you!",
     "thanksText": "I’ll contact you soon."
   },
+  "cookie": {"label": "Cookie consent", "text": "We use cookies for anonymous visit statistics (Google Analytics). You can accept or decline.", "policy": "Privacy policy", "accept": "Accept", "decline": "Decline", "settings": "Cookie settings"},
   "footer": { "copyright": "© Victoria Sergienko, professional retoucher" },
   "langSwitcher": { "label": "Language", "en": "English", "uk": "Українська" }
 }

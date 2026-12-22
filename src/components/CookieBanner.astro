@@ -1,0 +1,84 @@
+---
+import { getData } from '../i18n/utils';
+import { GA_ID, GA_HOSTS, CONSENT_KEY } from '../lib/analytics';
+const { lang } = Astro.props;
+const { ui, site } = getData(lang);
+const c = ui.cookie;
+---
+<div class="cookie" id="cookie-banner" role="region" aria-label={c.label} hidden>
+  <div class="container cookie__in">
+    <p class="cookie__text">{c.text} <a href={site.privacyUrl}>{c.policy}</a></p>
+    <div class="cookie__actions">
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="granted">{c.accept}</button>
+      <button type="button" class="btn btn--ghost btn--sm" data-consent="denied">{c.decline}</button>
+    </div>
+  </div>
+</div>
+<script is:inline define:vars={{ GA_ID, GA_HOSTS, CONSENT_KEY }}>
+(function () {
+  var prod = GA_HOSTS.indexOf(location.hostname) > -1;
+  var banner = document.getElementById('cookie-banner');
+  var loaded = false;
+  window.dataLayer = window.dataLayer || [];
+  function gtag() { dataLayer.push(arguments); }
+  function read() { try { return localStorage.getItem(CONSENT_KEY); } catch (e) { return null; } }
+  function write(v) { try { localStorage.setItem(CONSENT_KEY, v); } catch (e) {} }
+  function space() {
+    document.documentElement.style.setProperty('--cookie-h', banner.hidden ? '0px' : banner.offsetHeight + 'px');
+  }
+  function show(focus) {
+    banner.hidden = false;
+    space();
+    if (focus) banner.querySelector('button').focus();
+  }
+  function hide() { banner.hidden = true; space(); }
+  function clearCookies() {
+    document.cookie.split(';').forEach(function (p) {
+      var n = p.split('=')[0].trim();
+      if (n.indexOf('_ga') === 0) {
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=' + location.hostname;
+        document.cookie = n + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+      }
+    });
+  }
+  // gtag.js is requested only after consent: with "Decline" nothing leaves the browser.
+  function load() {
+    if (loaded) return;
+    loaded = true;
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+  }
+  function apply(v) {
+    if (!prod) return;
+    if (v === 'granted') {
+      gtag('consent', 'update', { analytics_storage: 'granted' });
+      load();
+    } else {
+      gtag('consent', 'update', { analytics_storage: 'denied' });
+      if (loaded) clearCookies();
+    }
+  }
+  if (prod) {
+    gtag('consent', 'default', { analytics_storage: 'denied', ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+  }
+  var saved = read();
+  if (saved === 'granted' || saved === 'denied') apply(saved); else show(false);
+  banner.addEventListener('click', function (e) {
+    var b = e.target.closest('[data-consent]');
+    if (!b) return;
+    var v = b.getAttribute('data-consent');
+    write(v);
+    apply(v);
+    hide();
+  });
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-cookie-settings]')) show(true);
+  });
+  window.addEventListener('resize', space);
+})();
+</script>
