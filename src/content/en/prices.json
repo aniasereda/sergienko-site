@@ -42,7 +42,7 @@
   "skin": [
     {
       "name": "Basic Retouch",
-      "price": "$3",
+      "price": "$5",
       "lead": "Ideal for quick, natural cleanup.",
       "included": [
         "Removing pimples and temporary blemishes",
@@ -54,7 +54,7 @@
     },
     {
       "name": "Detailed Retouch",
-      "price": "from $7*",
+      "price": "from $12*",
       "lead": "Perfect for images that require a more detailed and refined retouch. The final price depends on the complexity of the image and the desired level of retouching.",
       "included": [
         "Frequency Separation",
